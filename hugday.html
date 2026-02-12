@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Hug Day Papa 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:Poppins,sans-serif;
+}
+
+/* ✅ Scroll fixed + smooth layout */
+body{
+  margin:0;
+  background:linear-gradient(135deg,#ffdee9,#fff1f7);
+  overflow-y:auto;
+  overflow-x:hidden;
+  min-height:100vh;
+  padding:40px 0;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+
+/* 🌈 Smooth falling colourful hearts */
+.falling-heart{
+  position:fixed;
+  top:-60px;
+  pointer-events:none;
+  animation:fallHeart linear forwards;
+  opacity:0.9;
+  z-index:1;
+}
+
+@keyframes fallHeart{
+  0%{transform:translateY(0) rotate(0deg);opacity:1;}
+  100%{transform:translateY(120vh) rotate(360deg);opacity:0;}
+}
+
+/* 💖 Main box */
+.box{
+  width:95%;
+  max-width:900px;
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(12px);
+  border-radius:30px;
+  padding:28px;
+  box-shadow:0 25px 60px rgba(0,0,0,0.18);
+  text-align:center;
+  position:relative;
+  z-index:5;
+  border:3px solid rgba(255,77,136,0.35);
+}
+
+/* ✨ Calligraphy title */
+.title{
+  font-family:"Great Vibes",cursive;
+  font-size:3.4rem;
+  color:#ff4d88;
+  margin-bottom:10px;
+}
+
+/* 💘 Big heart start */
+#startHeart{
+  font-size:110px;
+  cursor:pointer;
+  transition:0.3s;
+}
+#startHeart:hover{
+  transform:scale(1.2);
+}
+
+/* 🏹 Arrow animation */
+.arrow{
+  position:absolute;
+  font-size:55px;
+  left:50%;
+  top:55%;
+  transform:translate(-50%,-50%);
+  display:none;
+  animation:shoot 0.7s forwards;
+}
+
+@keyframes shoot{
+  from{transform:translate(-350px,0);}
+  to{transform:translate(-50%,-50%);}
+}
+
+/* 💌 Letter pages */
+.page{
+  display:none;
+  text-align:left;
+  font-size:1.05rem;
+  line-height:1.9;
+  color:#333;
+  white-space:pre-line;
+  min-height:220px;
+}
+.page.active{
+  display:block;
+}
+
+/* 💖 Buttons */
+.btn{
+  margin:10px;
+  padding:12px 30px;
+  border:none;
+  border-radius:35px;
+  background:linear-gradient(135deg,#ff4d88,#ff85b3);
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.2s;
+}
+.btn:hover{
+  transform:scale(1.07);
+}
+
+/* 🤗 Hug counter */
+.counter{
+  margin-top:10px;
+  font-weight:600;
+  color:#ff4d88;
+  font-size:1.05rem;
+  transition:0.2s;
+}
+
+/* 🎟️ Coupon */
+.coupon{
+  margin-top:22px;
+  border:2.5px dashed #ff4d88;
+  border-radius:18px;
+  padding:18px;
+  text-align:center;
+  font-weight:600;
+  color:#ff4d88;
+  background:linear-gradient(135deg,#fff0f6,#ffe6f0);
+  box-shadow:0 8px 20px rgba(255,77,136,0.2);
+  font-size:1.1rem;
+}
+
+/* 💥 Heart burst overlay */
+#burst{
+  position:fixed;
+  inset:0;
+  display:none;
+  z-index:10;
+  pointer-events:none;
+}
+</style>
+</head>
+<body>
+
+<div id="burst"></div>
+
+<div class="box" id="mainBox">
+
+  <!-- 🌟 START SCREEN -->
+  <div id="startScreen">
+    <div class="title">Happy Hug Day Papaaaaa 🤍</div>
+    <div style="margin-bottom:10px;">Click the heart 💖</div>
+    <div id="startHeart">💖</div>
+    <div class="arrow" id="arrow">🏹</div>
+  </div>
+
+  <!-- 💌 CONTENT -->
+  <div id="content" style="display:none;">
+    
+    <div id="page1" class="page active"></div>
+    <div id="page2" class="page"></div>
+
+    <div>
+      <button class="btn" onclick="prevPage()">Previous</button>
+      <button class="btn" onclick="nextPage()">Next</button>
+    </div>
+
+    <button class="btn" onclick="hug()">One More Hug 🤗</button>
+    <div class="counter" id="hugCount">
+      Hugs: 1 (only one cus once I’m hugging you I’m not letting you go babyyyyy 🤍)
+    </div>
+
+    <div class="coupon">
+      🎟️ UNLIMITED HUGS COUPON 🎟️<br>
+      Never Expiring — Only For You 🤍
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+/* 💌 YOUR FULL LETTER (NOT CUT) */
+const letter = `
+Papa,
+
+If I could, I wouldn’t just send you a hug today…  
+I’d run towards you and hold you so tight that you’d forget every tired thought, every silent worry, and every heavy feeling in your heart 🤍
+
+My hug would say things my words sometimes can’t —  
+that you are not alone,  
+that you matter more than you think,  
+that you are stronger than you believe,  
+and that I am always proud of you, no matter what 🫶
+
+Sometimes you act strong, sometimes you hide your feelings, sometimes you pretend everything is fine…  
+but I see you.  
+I see your effort, your kindness, your silent battles, and your beautiful heart 💞  
+And if my hug could reach you right now, it would whisper:  
+“Relax… I’m here. You don’t have to fight everything alone anymore.” 🤗
+
+I don’t promise perfect days or fairy-tale moments.  
+But I promise this —  
+whenever you feel tired, lost, or overwhelmed,  
+my arms, my words, and my heart will always be your safe place 🤍
+
+If the world ever feels too loud, come to me.  
+If your mind feels too heavy, lean on me.  
+If your heart feels tired, rest in my hug 🤗
+
+And remember this again and again —  
+you are stronger than you think,  
+you are more special than you realize,  
+and I am always, always proud of you 🌸
+
+So today, on Hug Day,  
+I’m not just sending you a hug…  
+I’m giving a piece of my heart with it 💖
+
+Happy Hug Day, Papa 🤍
+
+Your forever favorite headache 😌💞
+`;
+
+/* split letter into 2 pages */
+const parts = letter.split("\n\n");
+document.getElementById("page1").innerText =
+  parts.slice(0, Math.ceil(parts.length/2)).join("\n\n");
+document.getElementById("page2").innerText =
+  parts.slice(Math.ceil(parts.length/2)).join("\n\n");
+
+/* 🌟 Start animation */
+document.getElementById("startHeart").onclick = () => {
+  document.getElementById("arrow").style.display="block";
+  setTimeout(()=>{
+    burstHearts();
+    document.getElementById("startScreen").style.display="none";
+    document.getElementById("content").style.display="block";
+  },700);
+};
+
+/* 💥 Heart burst */
+function burstHearts(){
+  const burst=document.getElementById("burst");
+  burst.style.display="block";
+  for(let i=0;i<350;i++){
+    const h=document.createElement("div");
+    h.innerText=["💖","💗","💘","💝","💓","💞","❤️","🧡","💛","💚","💙","💜","🤍","🤎"][Math.floor(Math.random()*14)];
+    h.style.position="absolute";
+    h.style.left=Math.random()*100+"%";
+    h.style.top=Math.random()*100+"%";
+    h.style.fontSize=(Math.random()*40+18)+"px";
+    burst.appendChild(h);
+  }
+  setTimeout(()=>{burst.innerHTML="";burst.style.display="none";},900);
+}
+
+/* 🌈 Smooth falling hearts */
+const heartColors=["💖","💗","💘","💝","💓","💞","❤️","🧡","💛","💚","💙","💜","🤍","🤎"];
+function createFallingHeart(){
+  const heart=document.createElement("div");
+  heart.className="falling-heart";
+  heart.innerHTML=heartColors[Math.floor(Math.random()*heartColors.length)];
+  const size=Math.random()*28+16;
+  heart.style.fontSize=size+"px";
+  heart.style.left=Math.random()*100+"vw";
+  const duration=Math.random()*6+4;
+  heart.style.animationDuration=duration+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),duration*1000);
+}
+setInterval(createFallingHeart,120);
+
+/* 📖 Pages */
+let page=1;
+function nextPage(){
+  if(page===1){
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+    page=2;
+  }
+}
+function prevPage(){
+  if(page===2){
+    document.getElementById("page2").classList.remove("active");
+    document.getElementById("page1").classList.add("active");
+    page=1;
+  }
+}
+
+/* 🤗 Hug counter + notes */
+let hugs=1;
+const notes=[
+  "not letting u go baby 🤍",
+  "all yours baby 💞",
+  "holding tight 🤗",
+  "never leaving 💖",
+  "hugging forever 🫶"
+];
+function hug(){
+  hugs++;
+  const note=notes[Math.floor(Math.random()*notes.length)];
+  const el=document.getElementById("hugCount");
+  el.innerText="Hugs: "+hugs+" ("+note+")";
+  el.style.transform="scale(1.1)";
+  setTimeout(()=>el.style.transform="scale(1)",150);
+}
+</script>
+
+</body>
+</html>
